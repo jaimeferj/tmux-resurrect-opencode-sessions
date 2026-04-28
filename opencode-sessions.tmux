@@ -26,7 +26,7 @@ add_opencode_to_resurrect_processes() {
 	local existing
 	existing=$(get_tmux_option "@resurrect-processes" "")
 	if [[ "$existing" != *"opencode"* ]]; then
-		tmux set-option -g @resurrect-processes "${existing} opencode"
+		tmux set-option -g @resurrect-processes "${existing} ~opencode"
 	fi
 }
 

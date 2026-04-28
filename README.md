@@ -30,7 +30,7 @@ Add this line to your `~/.tmux.conf`, **after** tmux-resurrect and **before** th
 ```tmux
 set -g @plugin 'tmux-plugins/tmux-resurrect'
 set -g @plugin 'tmux-plugins/tmux-continuum'     # optional, for auto-save/restore
-set -g @plugin 'tmux-resurrect-opencode-sessions' # <-- add this
+set -g @plugin 'guysoft/tmux-resurrect-opencode-sessions' # <-- add this
 
 # Initialize TPM (keep at the very bottom)
 run '~/.tmux/plugins/tpm/tpm'
@@ -43,7 +43,7 @@ Then press `prefix + I` to install.
 Clone the repo into your tmux plugins directory:
 
 ```bash
-git clone https://github.com/YOUR_USER/tmux-resurrect-opencode-sessions \
+git clone https://github.com/guysoft/tmux-resurrect-opencode-sessions \
     ~/.tmux/plugins/tmux-resurrect-opencode-sessions
 ```
 
