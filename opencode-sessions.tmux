@@ -35,10 +35,14 @@ register_post_save_hook() {
 	local existing_hook
 	existing_hook=$(get_tmux_option "@resurrect-hook-post-save-layout" "")
 
+	if [[ "$existing_hook" == *"$hook_script"* ]]; then
+		return
+	fi
+
 	if [ -n "$existing_hook" ]; then
 		# Chain with existing hook to avoid conflicts
 		tmux set-option -g @resurrect-hook-post-save-layout \
-			"${existing_hook} && ${hook_script}"
+			"${existing_hook} \"\$@\" && ${hook_script} \"\$@\""
 	else
 		tmux set-option -g @resurrect-hook-post-save-layout \
 			"${hook_script}"

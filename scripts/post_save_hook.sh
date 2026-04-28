@@ -50,6 +50,16 @@ lookup_session_id() {
 		2>/dev/null || true
 }
 
+is_opencode_pane() {
+	local pane_cmd="$1"
+	local full_cmd="$2"
+
+	[[ "$pane_cmd" == "opencode" ]] || \
+		[[ "$full_cmd" == ":opencode"* ]] || \
+		[[ "$full_cmd" == *"/opencode"* ]] || \
+		[[ "$full_cmd" == *" opencode"* ]]
+}
+
 # --- Main processing ---
 
 tmpfile="$(mktemp "${RESURRECT_FILE}.XXXXXX")"
@@ -68,8 +78,10 @@ while IFS= read -r line || [ -n "$line" ]; do
 	IFS=$'\t' read -r line_type sess_name win_idx win_active win_flags \
 		pane_idx pane_title pane_dir pane_active pane_cmd full_cmd <<< "$line"
 
-	# Only process panes running opencode with an OpenCode pane title
-	if [[ "$pane_cmd" == "opencode" ]] && [[ "$pane_title" == "OC | "* ]]; then
+	# Only process panes running opencode with an OpenCode pane title.
+	# OpenCode may appear as a node process, with the executable only visible
+	# in the saved full command (e.g. "node .../opencode").
+	if is_opencode_pane "$pane_cmd" "$full_cmd" && [[ "$pane_title" == "OC | "* ]]; then
 		# Extract the session title: strip "OC | " prefix and trailing "..."
 		# The ellipsis may or may not have a preceding space depending on
 		# where the title was truncated (e.g., "root ..." vs "moun...")
